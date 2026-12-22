@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 # Copyright (c) 2026 NullStrike Security. https://nullstrikesecurity.com
+# SPDX-License-Identifier: MIT
 """Count the web scope of a code repository before a penetration test scoping call.
 
 Runs on your own machine. It reads files and prints counts. It opens no network connection, writes no

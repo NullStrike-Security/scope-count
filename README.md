@@ -86,4 +86,4 @@ Tests: `python3 -m unittest discover -s tests`
 
 To add a framework, write a `parse_x(src)` function and add one line to `FRAMEWORKS`.
 
-Copyright (c) 2026 NullStrike Security. https://nullstrikesecurity.com
+MIT License, see `LICENSE`. Copyright (c) 2026 NullStrike Security. https://nullstrikesecurity.com

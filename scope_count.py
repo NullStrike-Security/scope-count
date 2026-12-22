@@ -30,7 +30,7 @@ import sys
 from bisect import bisect_right
 from collections import Counter, defaultdict
 
-VERSION = "1.1.0"
+VERSION = "1.2.0"
 
 # ---------------------------------------------------------------------------------------------------
 # 1. Config and ignore rules
@@ -2243,22 +2243,21 @@ class Scan:
 # ---------------------------------------------------------------------------------------------------
 
 # Shown on every run, before the counts.
-ROUGH = "Rough count for a quick first estimate. It is not a fully accurate number."
-DOES = ("Counts pages, API endpoints, real-time routes and API spec entries it can read in this folder",
-        "Counts files that mention login, roles, uploads, webhooks, admin areas or tenant IDs",
-        "Runs on this computer only: reads files, changes nothing, sends nothing")
-DOES_NOT = ("Look for vulnerabilities, or tell you whether the code is secure",
-            "Run your app, so routes created at runtime or added by libraries can be missing",
-            "See your other repos, outside APIs, servers, cloud accounts or mobile apps",
-            "Give a price or a time estimate")
-ADVICE = ("When you have time, count your pages and endpoints by hand, or keep an up-to-date document of them. "
-          "Use that number over this one.")
+ROUGH = "Rough first estimate, not an exact number. A hand count or an up-to-date document is better."
+CAN = ("Count pages, API endpoints by method, WebSocket routes, and OpenAPI and GraphQL operations",
+       "Count files that mention login, roles, uploads or tenant IDs, plus webhook routes and admin areas",
+       "Work offline without changing your files")
+SHORT = ("Misses routes created at runtime or added by libraries",
+         "Misses routers it does not support, and GraphQL schemas written in code",
+         "Counts a router once, even if your app mounts it at two paths",
+         "Skips folders named like build output or tests, even if they hold your own code",
+         "Sees only this folder, not your other repos or outside APIs",
+         "Does not check security")
 
 
 def notice():
-    return (["NullStrike Security - scope count %s" % VERSION, "", ROUGH, "", "What it does"] + ["  + " + s for s in DOES]
-            + ["What it does not do"] + ["  - " + s for s in DOES_NOT] + ["Our advice"]
-            + ["  " + s for s in ADVICE.replace(". Use", ".\nUse").split("\n")] + [""])
+    return (["NullStrike Security - scope count %s" % VERSION, ROUGH, "", "What it can do"] + ["  + " + s for s in CAN]
+            + ["Where it falls short"] + ["  - " + s for s in SHORT] + [""])
 
 
 NOTE = ("These are static, pattern-based counts from local source code. Confirm routes created at runtime and "
@@ -2374,7 +2373,7 @@ def summarize(scan):
             "not_counted": [{"what": w, "path": p} for w, p in sorted(scan.not_counted)],
             "skipped_folders_in_source": len(source_skips),
         },
-        "about": {"accuracy": ROUGH, "does": list(DOES), "does_not": list(DOES_NOT), "advice": ADVICE},
+        "about": {"accuracy": ROUGH, "can_do": list(CAN), "falls_short": list(SHORT)},
         "note": NOTE,
     }
 

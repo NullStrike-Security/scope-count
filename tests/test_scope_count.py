@@ -574,7 +574,7 @@ class Behaviour(Case):
             out = self.run_cli(self.root, *args)
             self.assertEqual(out.returncode, 0)
             shown = out.stderr if "--json" in args else out.stdout
-            for line in (sc.ROUGH, *sc.DOES, *sc.DOES_NOT, "up-to-date document"):      # on every run
+            for line in (sc.ROUGH, *sc.CAN, *sc.SHORT):      # on every run
                 self.assertIn(line, shown)
             for secret in ("secret-path", "sk_live", "TOPSECRET", "require("):
                 self.assertNotIn(secret, out.stdout)
